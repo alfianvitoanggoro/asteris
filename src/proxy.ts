@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { verifyToken, signAccessToken } from '@/lib/auth'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // Public paths
   if (request.nextUrl.pathname === '/' || request.nextUrl.pathname.startsWith('/api/auth')) {
     return NextResponse.next()
